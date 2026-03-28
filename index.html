@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATLAS Meridia — AI Systems Research & Implementation</title>
+  <meta name="description" content="ATLAS Meridia LLC builds autonomous AI systems for organizations navigating complex decisions. Based in San Francisco.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --border: #1a1a1a;
+      --text: #e0e0e0;
+      --text-secondary: #888888;
+      --accent: #c8a87c;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 640px;
+      width: 100%;
+    }
+
+    .logo {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+    }
+
+    .description {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .services {
+      list-style: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .services li {
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .services li::before {
+      content: "—";
+      color: var(--accent);
+      margin-right: 0.75rem;
+    }
+
+    .contact {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .contact a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .footer {
+      margin-top: 4rem;
+      font-size: 0.7rem;
+      color: #444;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 1.4rem; }
+      body { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">ATLAS Meridia</div>
+
+    <h1>AI systems research &amp; implementation</h1>
+
+    <p class="description">
+      ATLAS Meridia LLC designs and builds autonomous AI systems for organizations
+      navigating complex operational decisions. We work at the intersection of
+      judgment-layer AI, infrastructure architecture, and applied machine learning.
+    </p>
+
+    <div class="divider"></div>
+
+    <ul class="services">
+      <li>Autonomous agent systems design</li>
+      <li>AI infrastructure & deployment architecture</li>
+      <li>Applied ML research & fine-tuning</li>
+      <li>Strategic AI implementation consulting</li>
+    </ul>
+
+    <p class="contact">
+      San Francisco, CA<br>
+      <a href="mailto:hey@kennyliu.io">hey@kennyliu.io</a>
+      · <a href="https://kennyliu.io">kennyliu.io</a>
+    </p>
+
+    <div class="footer">
+      &copy; 2026 ATLAS Meridia LLC
+    </div>
+  </div>
+</body>
+</html>
