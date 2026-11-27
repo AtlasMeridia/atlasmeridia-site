@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect x="0.5" y="0.5" width="119" height="119" fill="#1a1a1d" stroke="#2e2e33" stroke-width="1"/>
+  <text x="60" y="76" text-anchor="middle" fill="#e6ddc8" font-family="Georgia, serif" font-weight="700" font-style="italic" font-size="48" letter-spacing="-1">AM</text>
+  <rect x="0" y="0" width="120" height="6" fill="#c75a2a"/>
+</svg>

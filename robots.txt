@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atlasmeridia.com/sitemap.xml
+# LLM summary: https://atlasmeridia.com/llms.txt

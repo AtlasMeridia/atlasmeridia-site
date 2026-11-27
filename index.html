@@ -1,150 +1,420 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="cream">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ATLAS Meridia — AI Systems Research & Implementation</title>
-  <meta name="description" content="ATLAS Meridia LLC builds autonomous AI systems for organizations navigating complex decisions. Based in San Francisco.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLAS Meridia LLC — San Francisco</title>
+  <meta name="description" content="ATLAS Meridia LLC is Kenny Liu's independent studio and holding entity in San Francisco, stewarding The Living Archive, The Green Box Standard, and writing at kennyliu.io.">
+  <link rel="canonical" href="https://atlasmeridia.com/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="colors_and_type.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ATLAS Meridia LLC">
+  <meta property="og:title" content="ATLAS Meridia LLC — San Francisco">
+  <meta property="og:description" content="Kenny Liu's independent studio and holding entity in San Francisco, stewarding The Living Archive, The Green Box Standard, and writing at kennyliu.io.">
+  <meta property="og:url" content="https://atlasmeridia.com/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://atlasmeridia.com/#organization",
+        "name": "ATLAS Meridia LLC",
+        "url": "https://atlasmeridia.com/",
+        "email": "mailto:hey@kennyliu.io",
+        "description": "Independent studio and holding entity in San Francisco founded by Kenny Liu, stewarding The Living Archive, The Green Box Standard, and writing at kennyliu.io.",
+        "founder": {
+          "@type": "Person",
+          "name": "Kenny Liu",
+          "url": "https://kennyliu.io/"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "San Francisco",
+          "addressRegion": "CA",
+          "addressCountry": "US"
+        },
+        "sameAs": [
+          "https://kennyliu.io/",
+          "https://living-archive.dev/",
+          "https://github.com/AtlasMeridia"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://atlasmeridia.com/#website",
+        "url": "https://atlasmeridia.com/",
+        "name": "ATLAS Meridia LLC",
+        "publisher": {
+          "@id": "https://atlasmeridia.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
 
-    :root {
-      --bg: #0a0a0a;
-      --surface: #111111;
-      --border: #1a1a1a;
-      --text: #e0e0e0;
-      --text-secondary: #888888;
-      --accent: #c8a87c;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+    .site {
       min-height: 100vh;
+      border-top: 3px solid var(--accent);
       display: flex;
       flex-direction: column;
+    }
+
+    .wrap {
+      width: min(100% - 40px, var(--width-wide));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 2rem;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-3) 0;
     }
 
-    .container {
-      max-width: 640px;
-      width: 100%;
-    }
-
-    .logo {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 2rem;
-    }
-
-    h1 {
-      font-size: 1.75rem;
-      font-weight: 600;
-      line-height: 1.3;
-      margin-bottom: 1.5rem;
-      color: #ffffff;
-    }
-
-    .description {
-      font-size: 1rem;
-      color: var(--text-secondary);
-      margin-bottom: 2.5rem;
-      max-width: 520px;
-    }
-
-    .divider {
-      width: 48px;
-      height: 1px;
-      background: var(--border);
-      margin-bottom: 2.5rem;
-    }
-
-    .services {
-      list-style: none;
-      margin-bottom: 2.5rem;
-    }
-
-    .services li {
-      padding: 0.5rem 0;
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .services li::before {
-      content: "—";
-      color: var(--accent);
-      margin-right: 0.75rem;
-    }
-
-    .contact {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .contact a {
-      color: var(--accent);
+    .mark {
+      display: inline-flex;
+      align-items: baseline;
+      gap: var(--space-2);
       text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s;
+    }
+    .mark .atlas {
+      font-family: var(--font-ui);
+      font-size: var(--text-2xs);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .mark .slash {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-cut);
+    }
+    .mark .name {
+      font-family: var(--font-display);
+      font-variation-settings: 'opsz' 96, 'WONK' 1;
+      font-weight: 900;
+      font-style: italic;
+      font-size: var(--text-lg);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
 
-    .contact a:hover {
-      border-bottom-color: var(--accent);
+    main {
+      flex: 1;
     }
 
-    .footer {
-      margin-top: 4rem;
-      font-size: 0.7rem;
-      color: #444;
-      text-align: center;
+    .colophon {
+      padding: var(--space-10) 0 var(--space-8);
     }
 
-    @media (max-width: 480px) {
-      h1 { font-size: 1.4rem; }
-      body { padding: 1.5rem; }
+    .eyebrow {
+      font-family: var(--font-ui);
+      font-size: var(--text-2xs);
+      font-weight: 500;
+      letter-spacing: var(--tracking-slug);
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin: 0 0 var(--space-4);
+    }
+
+    .colophon h1 {
+      max-width: 18ch;
+      margin: 0 0 var(--space-5);
+    }
+
+    .colophon .lead {
+      max-width: var(--width-prose);
+      margin: 0;
+    }
+
+    .section {
+      padding: var(--space-6) 0;
+    }
+
+    .section .mn-slug {
+      margin-bottom: var(--space-5);
+    }
+
+    .ledger {
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+      gap: var(--space-3) var(--space-6);
+      padding: var(--space-5);
+      border-top: 1px solid var(--border-color);
+      align-items: baseline;
+    }
+    .work-item:first-child {
+      border-top: 0;
+    }
+
+    .work-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .work-title {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-variation-settings: 'SOFT' 0, 'WONK' 0;
+      font-weight: 700;
+      font-size: var(--text-base);
+      line-height: var(--leading-snug);
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .work-domain {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.02em;
+    }
+
+    .work-desc {
+      margin: 0;
+      font-size: var(--text-card);
+      line-height: var(--leading-relaxed);
+      color: var(--text-primary);
+    }
+
+    .facts {
+      margin: 0;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .fact-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+      gap: var(--space-2) var(--space-6);
+      padding: var(--space-4) var(--space-5);
+      border-top: 1px solid var(--border-color);
+      align-items: baseline;
+    }
+    .fact-row:first-child {
+      border-top: 0;
+    }
+
+    .fact-row dt {
+      font-family: var(--font-ui);
+      font-size: var(--text-2xs);
+      font-weight: 500;
+      letter-spacing: var(--tracking-caps);
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .fact-row dd {
+      margin: 0;
+      font-size: var(--text-card);
+      line-height: var(--leading-normal);
+      color: var(--text-primary);
+    }
+
+    .fact-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
+    .sep {
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    footer {
+      margin-top: var(--space-8);
+      border-top: 1px solid var(--border-color);
+      padding: var(--space-5) 0 var(--space-6);
+    }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3) var(--space-6);
+      font-family: var(--font-ui);
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-caps);
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .foot-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+    .foot-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .foot-links a:hover {
+      color: var(--accent-text);
+    }
+
+    @media (max-width: 720px) {
+      .colophon {
+        padding: var(--space-8) 0 var(--space-6);
+      }
+      .work-item,
+      .fact-row {
+        grid-template-columns: 1fr;
+        padding: var(--space-4);
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="logo">ATLAS Meridia</div>
+  <div class="site">
+    <header>
+      <div class="wrap nav">
+        <a class="mark" href="/" aria-label="ATLAS Meridia LLC">
+          <span class="atlas">ATLAS</span>
+          <span class="slash" aria-hidden="true">/</span>
+          <span class="name">Meridia</span>
+        </a>
+        <theme-toggle data-inline data-themes="cream graphite" data-storage-key="am-theme"></theme-toggle>
+      </div>
+    </header>
 
-    <h1>AI systems research &amp; implementation</h1>
+    <main>
+      <section class="colophon">
+        <div class="wrap">
+          <p class="eyebrow">San Francisco, California · Entity colophon</p>
+          <h1>Independent studio &amp; holding entity.</h1>
+          <p class="lead">
+            ATLAS Meridia LLC is Kenny Liu&rsquo;s independent studio and holding entity in San Francisco.
+            It stewards long-horizon archival, publishing, and personal-infrastructure work.
+          </p>
+        </div>
+      </section>
 
-    <p class="description">
-      ATLAS Meridia LLC designs and builds autonomous AI systems for organizations
-      navigating complex operational decisions. We work at the intersection of
-      judgment-layer AI, infrastructure architecture, and applied machine learning.
-    </p>
+      <section class="section" aria-labelledby="work-heading">
+        <div class="wrap">
+          <div class="mn-slug" id="work-heading">
+            <span>Active work</span>
+            <span class="right">Three surfaces</span>
+          </div>
 
-    <div class="divider"></div>
+          <div class="ledger">
+            <article class="work-item">
+              <div class="work-head">
+                <h2 class="work-title">The Living Archive</h2>
+                <a class="work-domain" href="https://living-archive.dev/">living-archive.dev</a>
+              </div>
+              <p class="work-desc">
+                Bilingual English and Traditional Chinese family archive and provenance-first methodology
+                for turning primary-source scans into verified historical records.
+              </p>
+            </article>
 
-    <ul class="services">
-      <li>Autonomous agent systems design</li>
-      <li>AI infrastructure & deployment architecture</li>
-      <li>Applied ML research & fine-tuning</li>
-      <li>Strategic AI implementation consulting</li>
-    </ul>
+            <article class="work-item">
+              <div class="work-head">
+                <h2 class="work-title">The Green Box Standard</h2>
+                <a class="work-domain" href="https://kennyliu.io/">kennyliu.io</a>
+              </div>
+              <p class="work-desc">
+                Open custodial practices and personal infrastructure for preserving family memory,
+                primary provenance, and cross-border records over decades.
+              </p>
+            </article>
 
-    <p class="contact">
-      San Francisco, CA<br>
-      <a href="mailto:hey@kennyliu.io">hey@kennyliu.io</a>
-      · <a href="https://kennyliu.io">kennyliu.io</a>
-    </p>
+            <article class="work-item">
+              <div class="work-head">
+                <h2 class="work-title">Writing &amp; Notes</h2>
+                <a class="work-domain" href="https://kennyliu.io/notes/">kennyliu.io/notes</a>
+              </div>
+              <p class="work-desc">
+                Essays, field notes, and civic records published by Kenny Liu.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-    <div class="footer">
-      &copy; 2026 ATLAS Meridia LLC
-    </div>
+      <section class="section" aria-labelledby="record-heading">
+        <div class="wrap">
+          <div class="mn-slug" id="record-heading">
+            <span>Entity record</span>
+            <span class="right">Public facts</span>
+          </div>
+
+          <dl class="facts">
+            <div class="fact-row">
+              <dt>Legal name</dt>
+              <dd>ATLAS Meridia LLC</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Principal</dt>
+              <dd><a href="https://kennyliu.io/about/">Kenny Liu</a></dd>
+            </div>
+            <div class="fact-row">
+              <dt>Location</dt>
+              <dd>San Francisco, California, United States</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Contact</dt>
+              <dd><a href="mailto:hey@kennyliu.io">hey@kennyliu.io</a></dd>
+            </div>
+            <div class="fact-row">
+              <dt>Public code</dt>
+              <dd><a href="https://github.com/AtlasMeridia">github.com/AtlasMeridia</a></dd>
+            </div>
+            <div class="fact-row">
+              <dt>Machine-readable</dt>
+              <dd>
+                <span class="fact-links">
+                  <a href="/llms.txt">/llms.txt</a>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <a href="/index.md">/index.md</a>
+                </span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span>&copy; 2026 ATLAS Meridia LLC · San Francisco</span>
+        <nav class="foot-links" aria-label="External properties">
+          <a href="https://living-archive.dev/">Living Archive</a>
+          <a href="https://kennyliu.io/">kennyliu.io</a>
+          <a href="/llms.txt">llms.txt</a>
+        </nav>
+      </div>
+    </footer>
   </div>
+  <script src="theme-toggle.js" defer></script>
 </body>
 </html>
